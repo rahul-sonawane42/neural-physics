@@ -1,0 +1,6 @@
+gnn_env/
+__pycache__/
+*.py[cod]
+data/*.pkl
+.vscode/
+.idea/
