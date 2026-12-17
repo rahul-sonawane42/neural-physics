@@ -47,7 +47,6 @@ for episode in range(EPISODES):
         old_vel_x = vel_x.copy()
         old_vel_y = vel_y.copy()
 
-        # Notice: pos_x and pos_y are completely removed from the node inputs
         node_features = np.column_stack(
             (old_vel_x, old_vel_y, mass.copy(), radius.copy())
         )
@@ -108,7 +107,7 @@ for episode in range(EPISODES):
 
         # --- 3. NEW TARGETS (Delta V) ---
         if edge_index.shape[1] > 0:
-            # The AI is now graded strictly on how much it changes the velocity
+            # The AI is graded strictly on how much it changes the velocity
             delta_vx = vel_x - old_vel_x
             delta_vy = vel_y - old_vel_y
             target_delta_v = np.column_stack((delta_vx, delta_vy))
